@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive Vocabulary Assessment — Climate, Weather & Agriculture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+      min-height: 100vh;
+    }
+    .amharic {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -4px rgba(14, 116, 144, 0.18);
+    }
+    .nav-pill {
+      transition: all 0.15s ease;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .speaking-active {
+      animation: pulseSpeak 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          CV
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Climate, Weather & Agriculture</h1>
+          <p class="text-xs text-slate-500">Interactive 65-Item Vocabulary Assessment • English & አማርኛ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- British Female Narrator Control -->
+        <button id="narratorToggleBtn" type="button" onclick="toggleAutoNarrate()"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition"
+          title="Toggle British Female Voice Auto-Narration">
+          <span id="narratorIcon">🔊</span>
+          <span id="narratorStatusText">UK Narrator: ON</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button type="button" onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
+          <span>📊</span>
+          <span>Teacher Results</span>
+          <span id="teacherCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== SCREEN 1: REGISTRATION / START ==================== -->
+    <section id="startScreen" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-sky-700 via-cyan-700 to-emerald-700 px-6 py-8 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider uppercase mb-3">
+          Comprehensive Assessment • 65 Items
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          Climate, Weather, Agriculture & Environment
+        </h2>
+        <p class="text-sky-100 text-sm sm:text-base">
+          Complete all 65 multiple-choice questions with instant bilingual feedback (English & Amharic), British female voice narration, and automated score reporting.
+        </p>
+      </div>
+
+      <form id="startForm" class="p-6 sm:p-8 space-y-6" onsubmit="handleStartQuiz(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input id="studentName" type="text" required placeholder="e.g., Abebe Kebede"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-600 focus:ring-2 focus:ring-sky-200 outline-none text-slate-900 font-medium transition" />
+          </div>
+
+          <div>
+            <label for="studentId" class="block text-sm font-bold text-slate-700 mb-1.5">
+              Student ID Number <span class="text-rose-600">*</span>
+            </label>
+            <input id="studentId" type="text" required placeholder="e.g., STU-2026-041"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-600 focus:ring-2 focus:ring-sky-200 outline-none text-slate-900 font-medium transition" />
+          </div>
+        </div>
+
+        <!-- Voice Narrator Selection & Test -->
+        <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 font-bold text-sky-900 text-sm">
+              <span>🇬🇧</span>
+              <span>Dedicated British Female Narrator</span>
+            </div>
+            <p id="selectedVoiceInfo" class="text-xs text-sky-700 mt-0.5">
+              Initializing British English female voice...
+            </p>
+          </div>
+          <button type="button" onclick="testNarratorVoice()"
+            class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition self-start sm:self-auto">
+            ▶ Test Voice
+          </button>
+        </div>
+
+        <!-- Assessment Rules Summary -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-600">
+          <h3 class="font-bold text-slate-800">Assessment Instructions:</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Instant & Irreversible Feedback:</strong> Once you click an option, your answer is locked in, immediately graded, and explained in both English and Amharic.</li>
+            <li><strong>Navigation:</strong> Use <em>Back</em>, <em>Jump Next / Skip</em>, or the question navigator grid to move freely across all 65 questions.</li>
+            <li><strong>Submission:</strong> Click <em>Submit Assessment</em> on the final screen to view your grade, save to the Teacher Dashboard, and send results via email.</li>
+          </ul>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white font-bold text-base shadow-lg shadow-sky-600/20 transition transform hover:-translate-y-0.5">
+          Start Assessment (65 Questions) →
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== SCREEN 2: ACTIVE QUIZ ==================== -->
+    <section id="quizScreen" class="hidden space-y-5">
+
+      <!-- Student Info & Live Progress Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">
+              👤 <span id="displayStudentName"></span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">
+              🪪 ID: <span id="displayStudentId"></span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">
+              ✓ Correct: <span id="liveCorrectCount">0</span>
+            </span>
+            <span class="text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-lg">
+              Answered: <span id="liveAnsweredCount">0</span> / 65
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 1.5%"></div>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 overflow-hidden">
+        <!-- Question Header -->
+        <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="questionBadge" class="px-3.5 py-1 rounded-full bg-sky-600 text-white font-bold text-xs sm:text-sm">
+              Question 1 of 65
+            </span>
+            <span id="questionStatusTag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+              Unanswered
+            </span>
+          </div>
+
+          <!-- Read Aloud Button -->
+          <button id="speakQuestionBtn" type="button" onclick="narrateCurrentQuestion()"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
+            <span id="speakBtnIcon">🗣️</span>
+            <span>Read Question Aloud</span>
+          </button>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-5 sm:p-8 space-y-6">
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Loading question...
+          </h2>
+
+          <!-- Clickable Options Grid -->
+          <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Buttons injected dynamically -->
+          </div>
+
+          <!-- Instant Bilingual Explanation Box (Hidden until answered) -->
+          <div id="feedbackBox" class="hidden rounded-2xl border-2 p-5 space-y-3 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="feedbackHeadline" class="font-extrabold text-base sm:text-lg flex items-center gap-2"></div>
+              <button type="button" onclick="narrateExplanation()"
+                class="px-3 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-300 text-xs font-bold text-slate-700 shadow-sm transition">
+                🔊 Listen to Explanation
+              </button>
+            </div>
+
+            <div class="space-y-2.5 pt-1 text-sm sm:text-base">
+              <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-700 mb-1">
+                  English Explanation
+                </span>
+                <p id="explanationEn" class="text-slate-800 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 amharic">
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">
+                  የአማርኛ ማብራሪያ (Amharic Explanation)
+                </span>
+                <p id="explanationAm" class="text-slate-900 leading-relaxed font-medium"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" type="button" onclick="goPrev()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm transition">
+            ← Back
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="skipBtn" type="button" onclick="jumpToNextUnanswered()"
+              class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm transition"
+              title="Jump to the next unanswered question">
+              Skip / Jump Unanswered ⏭
+            </button>
+
+            <button id="nextBtn" type="button" onclick="goNext()"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition">
+              Next →
+            </button>
+
+            <button id="submitQuizBtn" type="button" onclick="submitAssessment()"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+              ✓ Submit Assessment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Question Navigator Palette -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-700 uppercase tracking-wider">
+            Question Navigator (Click any number to jump)
+          </h3>
+          <div class="flex items-center gap-3 text-xs text-slate-600">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unanswered</span>
+          </div>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-10 sm:grid-cols-13 md:grid-cols-15 gap-1.5">
+          <!-- 65 pills rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULTS & EMAIL SUBMISSION ==================== -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-sky-700 via-cyan-700 to-emerald-700 px-6 py-8 text-white text-center">
+          <p class="uppercase tracking-widest text-xs font-bold text-sky-200 mb-1">Assessment Completed</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2" id="resStudentName">Student Name</h2>
+          <p class="text-sm text-sky-100">Student ID: <span id="resStudentId" class="font-bold"></span> • <span id="resTimestamp"></span></p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Score Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+              <div class="text-xs font-bold text-sky-700 uppercase">Total Score</div>
+              <div id="resScoreFraction" class="text-2xl sm:text-3xl font-extrabold text-sky-900 mt-1">0 / 65</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Percentage</div>
+              <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="text-xs font-bold text-indigo-700 uppercase">Grade</div>
+              <div id="resLetterGrade" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1">-</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-bold text-rose-700 uppercase">Incorrect / Skipped</div>
+              <div id="resMissedCount" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Email Submission Box to mesayferedegn2@gmail.com -->
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                <span>📧</span>
+                <span>Send Official Score Report to Teacher</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Transmit your full score report directly to <strong class="text-slate-900">mesayferedegn2@gmail.com</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <button type="button" onclick="sendScoreViaEmail()"
+                class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition">
+                ✉️ Send Score via Email
+              </button>
+              <button type="button" onclick="copyReportToClipboard()"
+                class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-sm transition">
+                📋 Copy Report
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+            <button type="button" onclick="openTeacherDashboard()"
+              class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+              📊 Open Teacher Results Dashboard
+            </button>
+            <button type="button" onclick="resetForNewStudent()"
+              class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+              ↻ Start New Student Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Item-by-Item Review -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">Complete Answer Review (All 65 Items)</h3>
+        <div id="detailedReviewList" class="space-y-4">
+          <!-- Populated on submit -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: TEACHER RESULTS DASHBOARD ==================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Teacher Results & Analytics Dashboard</h3>
+          <p class="text-xs text-slate-300">Recorded examinee submissions • Target Email: mesayferedegn2@gmail.com</p>
+        </div>
+        <button type="button" onclick="closeTeacherDashboard()"
+          class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Aggregate Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Examinees</div>
+            <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Class Average Score</div>
+            <div id="dashAvgScore" class="text-2xl font-extrabold text-emerald-900 mt-1">0%</div>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-bold text-sky-700 uppercase">Highest Score</div>
+            <div id="dashTopScore" class="text-2xl font-extrabold text-sky-900 mt-1">-</div>
+          </div>
+        </div>
+
+        <!-- Student Results Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 text-xs uppercase">
+                <th class="py-3 px-4 font-bold">Student Name</th>
+                <th class="py-3 px-4 font-bold">ID Number</th>
+                <th class="py-3 px-4 font-bold">Score</th>
+                <th class="py-3 px-4 font-bold">Percent</th>
+                <th class="py-3 px-4 font-bold">Date & Time</th>
+                <th class="py-3 px-4 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-200">
+              <!-- Rows injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="exportResultsCSV()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          ⬇ Export CSV Spreadsheet
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearTeacherRecords()"
+            class="px-4 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition">
+            Clear Saved Records
+          </button>
+          <button type="button" onclick="closeTeacherDashboard()"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold"></div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE 65-ITEM DATASET FROM Climate_Weather_Agriculture_Vocabulary_MCQ_3.docx
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        question: "Unlike daily atmospheric fluctuations, a region's ________ refers to its long-term patterns of temperature, wind, and rainfall over decades.",
+        options: ["weather", "humidity", "climate", "forecast"],
+        correctIndex: 2,
+        explanationEn: "Climate describes the average weather conditions of a region measured over many decades, whereas weather refers to short-term, day-to-day atmospheric changes.",
+        explanationAm: "«Climate» (የአየር ንብረት) ማለት የአንድ አካባቢ የሙቀት መጠን፣ የንፋስ እና የዝናብ ሁኔታ ለአስርት ዓመታት የሚታይ የረጅም ጊዜ አማካይ ገጽታ ነው፤ «weather» ግን የዕለት ተዕለት የአየር ሁኔታ ለውጥን ያመለክታል።"
+      },
+      {
+        id: 2,
+        question: "Before leaving for a hike, hikers always check the local ________ to see if sudden rain or winds are expected that afternoon.",
+        options: ["tropics", "weather", "hemisphere", "steppes"],
+        correctIndex: 1,
+        explanationEn: "Weather refers to short-term atmospheric conditions—such as afternoon rain, sunshine, or wind—that people check before outdoor activities.",
+        explanationAm: "«Weather» (የአየር ሁኔታ) በአጭር ጊዜ ውስጥ (ለምሳሌ በአንድ ከሰዓት ወይም ቀን) የሚከሰት ዝናብ፣ ንፋስ ወይም ፀሐይን የሚያመለክት ቃል ነው።"
+      },
+      {
+        id: 3,
+        question: "Meteorologists recorded a record-high ________ of 44°C in the valley yesterday afternoon.",
+        options: ["moisture", "temperature", "evaporation", "precipitation"],
+        correctIndex: 1,
+        explanationEn: "Temperature is the measure of warmth or coldness in the atmosphere, commonly expressed in degrees Celsius (°C) or Fahrenheit (°F).",
+        explanationAm: "«Temperature» (የሙቀት መጠን) የአየርን ሙቀት ወይም ቅዝቃዜ በዲግሪ ሴልሺየስ (°C) የሚለካ መለኪያ ነው።"
+      },
+      {
+        id: 4,
+        question: "Any form of water—such as rain, snow, sleet, or hail—that falls from clouds to the Earth's surface is known as ________.",
+        options: ["precipitation", "humidity", "irrigation", "evaporation"],
+        correctIndex: 0,
+        explanationEn: "Precipitation encompasses all liquid or frozen water forms (rain, snow, sleet, hail) that condense in clouds and fall to the ground.",
+        explanationAm: "«Precipitation» (ዝናብ/እርጥበት አዘል ዝናብ) ከደመና ተፈጥሮ ወደ ምድር የሚወርድ ማንኛውንም የውሃ ዓይነት (ዝናብ፣ በረዶ፣ ወይም ሐሩር በረዶ) ያጠቃልላል።"
+      },
+      {
+        id: 5,
+        question: "During prolonged dry spells and extreme heat, uncontrolled ________ can rapidly sweep across scrubland and forests.",
+        options: ["bushfires", "hailstones", "monsoons", "steppes"],
+        correctIndex: 0,
+        explanationEn: "Bushfires are uncontrolled wildfires that ignite and spread rapidly through dry vegetation, scrubland, and forests during hot, dry periods.",
+        explanationAm: "«Bushfires» (የጫካ እሳት/ሰደድ እሳት) በረጅም ድርቅ እና በከፍተኛ ሙቀት ወቅት በደረቅ ቁጥቋጦዎችና ደኖች ላይ በፍጥነት የሚዛመት ቁጥጥር ያልተደረገበት እሳት ነው።"
+      },
+      {
+        id: 6,
+        question: "When it is summer in the Northern ________, countries south of the equator experience winter.",
+        options: ["lowland", "tropics", "hemisphere", "highland"],
+        correctIndex: 2,
+        explanationEn: "A hemisphere is half of the Earth—divided by the equator into the Northern Hemisphere and Southern Hemisphere—which experience opposite seasons.",
+        explanationAm: "«Hemisphere» (ንፍቀ ክበብ) በምድር ወገብ አማካኝነት ወደ ሰሜን እና ደቡብ የተከፈለውን የምድር ግማሽ ክፍል የሚያመለክት ሲሆን፣ ሁለቱ ክፍሎች ተቃራኒ ወቅቶች አሏቸው።"
+      },
+      {
+        id: 7,
+        question: "Regions situated between the Tropic of Cancer and the Tropic of Capricorn are collectively referred to as the ________.",
+        options: ["tropics", "highlands", "steppes", "deserts"],
+        correctIndex: 0,
+        explanationEn: "The tropics are the warm equatorial zone of the Earth lying between the Tropic of Cancer in the north and the Tropic of Capricorn in the south.",
+        explanationAm: "«Tropics» (ሞቃታማ የምድር ወገብ ክልል) በሰሜን የካንሰር መስመር እና በደቡብ የካፕሪኮርን መስመር መካከል የሚገኘውን ሞቃታማ የዓለም ክፍል ይገልጻል።"
+      },
+      {
+        id: 8,
+        question: "The seasonal shift of the ________ brings heavy monsoon rains to equatorial nations twice a year.",
+        options: ["northern hemisphere", "coastal steppes", "tropical rain belt", "arid zone"],
+        correctIndex: 2,
+        explanationEn: "The tropical rain belt (Intertropical Convergence Zone) migrates north and south across the equator with the seasons, triggering heavy rainy periods.",
+        explanationAm: "«Tropical rain belt» (ሞቃታማ የዝናብ ቀበቶ) በምድር ወገብ አካባቢ ከወቅቶች መለዋወጥ ጋር ወደ ሰሜንና ደቡብ እየተንቀሳቀሰ ከባድ ዝናብ የሚያመጣ የአየር ቀበቶ ነው።"
+      },
+      {
+        id: 9,
+        question: "High ________ makes a hot summer day feel even warmer because sweat evaporates more slowly from the skin.",
+        options: ["aridity", "drought", "evaporation", "humidity"],
+        correctIndex: 3,
+        explanationEn: "Humidity is the concentration of water vapor in the air; high humidity slows sweat evaporation, making heat feel more oppressive.",
+        explanationAm: "«Humidity» (የአየር እርጥበት መጠን) በአየር ውስጥ ያለውን የውሃ እንፋሎት መጠን ያመለክታል፤ ይህ ሲጨምር ላብ በቀላሉ ስለማይተን ሙቀቱ የበለጠ ይሰማል።"
+      },
+      {
+        id: 10,
+        question: "Coastal plains and river valleys are examples of ________ areas that sit close to sea level.",
+        options: ["lowland", "arid", "steppe", "highland"],
+        correctIndex: 0,
+        explanationEn: "Lowland refers to broad, flat land areas situated at a low elevation near sea level, such as coastal plains and river valleys.",
+        explanationAm: "«Lowland» (ቆላ/ዝቅተኛ ቦታ) ከባህር ጠለል በጣም ባልራቀ ዝቅተኛ ከፍታ ላይ የሚገኝ ሜዳማ ወይም የወንዝ ሸለቆ አካባቢ ነው።"
+      },
+      {
+        id: 11,
+        question: "Coffee and tea often thrive in cooler ________ regions where elevated terrain moderates tropical heat.",
+        options: ["highland", "swampland", "lowland", "desert"],
+        correctIndex: 0,
+        explanationEn: "Highland denotes mountainous or elevated plateau regions where higher altitude produces cooler temperatures ideal for crops like coffee and tea.",
+        explanationAm: "«Highland» (ደጋ/ከፍተኛ ቦታ) ከባህር ጠለል በላይ ከፍ ብሎ የሚገኝ ተራራማ ወይም አምባ አካባቢ ሲሆን፣ ቀዝቃዛ አየሩ ለቡናና ሻይ እርሻ ተስማሚ ነው።"
+      },
+      {
+        id: 12,
+        question: "Because the coastal air was thick and ________, moisture condensed on every windowpane by morning.",
+        options: ["arid", "humid", "desiccated", "parched"],
+        correctIndex: 1,
+        explanationEn: "Humid describes air heavily laden with water vapor, which readily condenses into droplets on cool surfaces like glass.",
+        explanationAm: "«Humid» (እርጥበት አዘል) በውሃ እንፋሎት የተሞላ አየርን የሚገልጽ ሲሆን፣ ጠዋት ላይ በመስኮት መስታወት ላይ ጤዛ እንዲፈጠር ያደርጋል።"
+      },
+      {
+        id: 13,
+        question: "The morning ________ predicted scattered afternoon showers followed by clearing skies by evening.",
+        options: ["relief", "climate", "crackle", "forecast"],
+        correctIndex: 3,
+        explanationEn: "A weather forecast is a scientific prediction of upcoming atmospheric conditions such as rain, wind, and temperature.",
+        explanationAm: "«Forecast» (የአየር ሁኔታ ትንበያ) በቅርብ ሰዓታት ወይም ቀናት ውስጥ የሚጠበቀውን ዝናብ፣ ንፋስና ሙቀት አስቀድሞ የሚገልጽ ትንበያ ነው።"
+      },
+      {
+        id: 14,
+        question: "The sky remained completely ________ all day, blocked by a thick, unbroken blanket of gray clouds.",
+        options: ["arid", "gusty", "overcast", "scorching"],
+        correctIndex: 2,
+        explanationEn: "Overcast describes a sky entirely covered by clouds so that direct sunlight cannot pass through.",
+        explanationAm: "«Overcast» (በደመና የተሸፈነ) ሰማዩ ሙሉ በሙሉ በጥቅጥቅ ያለ ግራጫ ደመና ተሸፍኖ ፀሐይ የማይታይበትን ሁኔታ ይገልጻል።"
+      },
+      {
+        id: 15,
+        question: "Even in a temperate ________, isolated extreme weather events can still disrupt local infrastructure.",
+        options: ["drizzle", "quilt", "climate", "moisture"],
+        correctIndex: 2,
+        explanationEn: "A temperate climate is a moderate regional climate zone without extreme year-round heat or cold, though occasional severe storms can still occur.",
+        explanationAm: "«Climate» (የአየር ንብረት) የአንድን አካባቢ ጠቅላላ የአየር ባህሪ ያሳያል፤ መካከለኛ የአየር ንብረት ባለባቸው አካባቢዎች እንኳን አልፎ አልፎ ከባድ የአየር መዛባት ሊከሰት ይችላል።"
+      },
+      {
+        id: 16,
+        question: "Farmers in dry regions rely on canal and drip ________ systems to supply water directly to their crops.",
+        options: ["evaporation", "precipitation", "weeding", "irrigation"],
+        correctIndex: 3,
+        explanationEn: "Irrigation is the artificial application of water to soil or crops through canals, pipes, or drip lines where rainfall is insufficient.",
+        explanationAm: "«Irrigation» (መስኖ) በቂ ዝናብ በሌለባቸው አካባቢዎች በቦይ ወይም በጠብታ መስኖ አማካኝነት ለሰብሎች ውሃ የማቅረብ ዘዴ ነው።"
+      },
+      {
+        id: 17,
+        question: "Modern greenhouses ________ automated sensors to monitor soil moisture and adjust watering schedules.",
+        options: ["utilize", "hibernate", "exceed", "crackle"],
+        correctIndex: 0,
+        explanationEn: "To utilize means to make practical and effective use of a tool, technology, or resource.",
+        explanationAm: "«Utilize» (መጠቀም/ጥቅም ላይ ማዋል) ዘመናዊ ቴክኖሎጂን ወይም ሀብትን ለተግባራዊ ዓላማ በአግባቡ መጠቀም ማለት ነው።"
+      },
+      {
+        id: 18,
+        question: "Excessive ________ on a single cash crop leaves a rural economy vulnerable to sudden price drops or pests.",
+        options: ["reliance", "harvesting", "irrigation", "relief"],
+        correctIndex: 0,
+        explanationEn: "Reliance means dependence on or trust in a single source or crop, creating economic risk if that source fails.",
+        explanationAm: "«Reliance» (ጥገኝነት/መተማመን) በአንድ ሰብል ወይም ምንጭ ላይ ብቻ መደገፍን የሚያመለክት ሲሆን፣ ዋጋ ሲወድቅ ኢኮኖሚውን ለአደጋ ያጋልጣል።"
+      },
+      {
+        id: 19,
+        question: "Generations of farmers have worked to ________ terraced hillsides to grow barley and vegetables.",
+        options: ["consume", "cultivate", "clutch", "hibernate"],
+        correctIndex: 1,
+        explanationEn: "To cultivate means to prepare, plow, and work land in order to raise crops.",
+        explanationAm: "«Cultivate» (ማረስ/ማልማት) መሬትን አዘጋጅቶና አርሶ ለሰብል ምርት ብቁ ማድረግን ያመለክታል።"
+      },
+      {
+        id: 20,
+        question: "Urban households ________ a large share of the fresh produce grown in surrounding agricultural districts.",
+        options: ["consume", "sow", "cultivate", "export"],
+        correctIndex: 0,
+        explanationEn: "To consume means to eat, drink, or use up food and agricultural goods.",
+        explanationAm: "«Consume» (መመገብ/መጠቀም) በግብርና የተመረቱ ምግቦችንና ምርቶችን መብላት ወይም መጠቀም ማለት ነው።"
+      },
+      {
+        id: 21,
+        question: "Long-term ________ in rural roads and cold-storage facilities helps reduce post-harvest crop losses.",
+        options: ["humidity", "investment", "evaporation", "dependence"],
+        correctIndex: 1,
+        explanationEn: "Investment is the commitment of money and resources into infrastructure (like roads and storage) to generate long-term economic and agricultural benefits.",
+        explanationAm: "«Investment» (ኢንቨስትመንት/መዋዕለ ንዋይ ማፍሰስ) የምርት ብክነትን ለመቀነስ በመንገድና በማቀዝቀዣ መጋዘኖች ላይ ገንዘብና ሀብት ማዋል ነው።"
+      },
+      {
+        id: 22,
+        question: "Mulching garden beds helps trap ________ in the soil so plant roots do not dry out between waterings.",
+        options: ["moisture", "steppes", "thunder", "lightning"],
+        correctIndex: 0,
+        explanationEn: "Moisture refers to small amounts of water or dampness retained in soil or air that keep plant roots hydrated.",
+        explanationAm: "«Moisture» (እርጥበት) በአፈር ውስጥ ተይዞ የሚቆይ እና የእጽዋት ስሮች እንዳይደርቁ የሚረዳ አነስተኛ የውሃ መጠን ነው።"
+      },
+      {
+        id: 23,
+        question: "The year-round ________ of clean water is essential for both public health and sustainable farming.",
+        options: ["evaporation", "dependence", "aridity", "availability"],
+        correctIndex: 3,
+        explanationEn: "Availability refers to the quality of being present, accessible, and ready for use whenever needed.",
+        explanationAm: "«Availability» (ተደራሽነት/መገኘት) ንጹህ ውሃ ዓመቱን ሙሉ በበቂ ሁኔታ ተገኝቶ ለአገልግሎት ዝግጁ መሆኑን ያመለክታል።"
+      },
+      {
+        id: 24,
+        question: "Building local grain reserves helps reduce a country's ________ on foreign emergency aid during bad harvests.",
+        options: ["investment", "sufficiency", "relief", "dependence"],
+        correctIndex: 3,
+        explanationEn: "Dependence is the state of needing support or supplies from an external source in order to survive or function.",
+        explanationAm: "«Dependence» (ጥገኝነት) በችግር ጊዜ የውጭ እርዳታን ወይም ድጋፍን የመፈለግና በእሱ ላይ የመመርኮዝ ሁኔታ ነው።"
+      },
+      {
+        id: 25,
+        question: "When domestic wheat harvests fail, a nation must increase its food ________ from overseas suppliers.",
+        options: ["sowing", "irrigation", "imports", "exports"],
+        correctIndex: 2,
+        explanationEn: "Imports are goods and commodities brought into a country from abroad for domestic sale or consumption.",
+        explanationAm: "«Imports» (ከውጭ የሚገቡ ምርቶች) የሀገር ውስጥ ምርት ሲቀንስ ከውጭ ሀገራት ተገዝተው የሚገቡ የምግብና ሌሎች ሸቀጦች ናቸው።"
+      },
+      {
+        id: 26,
+        question: "Ensuring that all citizens have reliable access to affordable, nutritious meals is the core goal of ________.",
+        options: ["deforestation", "foreign imports", "food security", "evaporation"],
+        correctIndex: 2,
+        explanationEn: "Food security exists when all people at all times have physical and economic access to sufficient, safe, and nutritious food.",
+        explanationAm: "«Food security» (የምግብ ዋስትና) ሁሉም ዜጎች በማንኛውም ጊዜ በቂ፣ ተመጣጣኝ እና ጤናማ ምግብ የማግኘት አቅም ሲኖራቸው የሚረጋገጥ ግብ ነው።"
+      },
+      {
+        id: 27,
+        question: "Smallholder farms ________ nearly seventy percent of the staple grains sold in regional markets.",
+        options: ["hibernate", "exceed", "clutch", "contribute"],
+        correctIndex: 3,
+        explanationEn: "To contribute means to supply or provide a share toward a larger collective output or result.",
+        explanationAm: "«Contribute» (አስተዋጽኦ ማድረግ/ማቅረብ) አነስተኛ አርሶ አደሮች ለክልላዊ ገበያ የሚቀርበውን አብዛኛውን የእህል ምርት በማቅረብ የሚያበረክቱትን ድርሻ ያሳያል።"
+      },
+      {
+        id: 28,
+        question: "Drip watering systems can ________ reduce water waste compared to traditional open-ditch flooding.",
+        options: ["significantly", "miserably", "harshly", "gustily"],
+        correctIndex: 0,
+        explanationEn: "Significantly is an adverb meaning to a large, notable, or meaningful degree.",
+        explanationAm: "«Significantly» (በከፍተኛ ሁኔታ/በጉልህ) የውሃ ብክነትን በሚታይና በከፍተኛ መጠን መቀነስ መቻሉን የሚገልጽ ተውሳከ ግስ ነው።"
+      },
+      {
+        id: 29,
+        question: "By ________ high-value coffee beans and cut flowers, the country earns vital foreign currency.",
+        options: ["weeding", "exporting", "consuming", "hibernating"],
+        correctIndex: 1,
+        explanationEn: "Exporting is the business of sending domestically produced goods to other countries for sale.",
+        explanationAm: "«Exporting» (ወደ ውጭ መላክ) በሀገር ውስጥ የተመረቱ ቡናና አበቦችን ወደ ውጭ ሀገራት ገበያ በመሸጥ የውጭ ምንዛሪ የማግኘት ሂደት ነው።"
+      },
+      {
+        id: 30,
+        question: "Late-season rains provided ________ water to fill the reservoirs before the dry months began.",
+        options: ["desiccated", "arid", "parched", "sufficient"],
+        correctIndex: 3,
+        explanationEn: "Sufficient means enough or adequate to meet a specific requirement or need.",
+        explanationAm: "«Sufficient» (በቂ) የውሃ ማጠራቀሚያዎችን ለመሙላት የሚያስፈልገውን ያህል የተሟላ መጠን መገኘቱን ይገልጻል።"
+      },
+      {
+        id: 31,
+        question: "Spring ________ begins as soon as the soil warms up enough for seeds to germinate.",
+        options: ["harvesting", "weeding", "sowing", "hibernating"],
+        correctIndex: 2,
+        explanationEn: "Sowing is the agricultural process of planting seeds in prepared soil so they can sprout and grow.",
+        explanationAm: "«Sowing» (ዘር መዝራት) አፈሩ ለብቅለት ተስማሚ ሲሆን ዘሮችን በማሳ ላይ የመትከል የግብርና ሂደት ነው።"
+      },
+      {
+        id: 32,
+        question: "Regular ________ prevents invasive wild plants from stealing sunlight and nutrients from young seedlings.",
+        options: ["exporting", "sowing", "weeding", "forecasting"],
+        correctIndex: 2,
+        explanationEn: "Weeding is the removal of unwanted wild plants (weeds) that compete with crops for water, nutrients, and sunlight.",
+        explanationAm: "«Weeding» (አረም ማረም) የሰብል ችግኞችን የፀሐይ ብርሃንና ምግብ የሚሻሙ አላስፈላጊ አረሞችን የማስወገድ ሥራ ነው።"
+      },
+      {
+        id: 33,
+        question: "Autumn ________ is the busiest time of year, when entire communities gather ripe grain before winter.",
+        options: ["hibernating", "harvesting", "drizzling", "sowing"],
+        correctIndex: 1,
+        explanationEn: "Harvesting is the process of cutting, gathering, and collecting mature crops from the fields.",
+        explanationAm: "«Harvesting» (ምርት መሰብሰብ/አጨዳ) የደረሱ ሰብሎችን ከማሳ ላይ የማጨድና የመሰብሰብ ወቅት ነው።"
+      },
+      {
+        id: 34,
+        question: "If annual water demand continues to ________ natural recharge rates, underground aquifers will run dry.",
+        options: ["exceed", "cultivate", "contribute", "utilize"],
+        correctIndex: 0,
+        explanationEn: "To exceed means to go beyond a safe limit, capacity, or rate.",
+        explanationAm: "«Exceed» (ማለፍ/መብለጥ) ዓመታዊ የውሃ ፍላጎት ተፈጥሮ ከምትተካው መጠን በላይ ሲሆን የሚፈጠርን ሁኔታ ያሳያል።"
+      },
+      {
+        id: 35,
+        question: "Farmers must carefully time both ________ in the spring and ________ in the autumn to maximize yields.",
+        options: ["hibernating / utilizing", "sowing / harvesting", "consuming / exporting", "weeding / importing"],
+        correctIndex: 1,
+        explanationEn: "The agricultural cycle begins with sowing seeds in spring and concludes with harvesting mature crops in autumn.",
+        explanationAm: "«Sowing / harvesting» (ዘር መዝራት እና ምርት መሰብሰብ) በጸደይ ወቅት ዘር በመዝራት ተጀምሮ በመጸው ወቅት ምርት በመሰብሰብ የሚጠናቀቀውን የእርሻ ዑደት ያመለክታል።"
+      },
+      {
+        id: 36,
+        question: "An ________ climate receives so little annual rainfall that farming is nearly impossible without irrigation.",
+        options: ["misty", "overcast", "arid", "humid"],
+        correctIndex: 2,
+        explanationEn: "Arid describes a severely dry region or climate lacking sufficient rainfall to support natural vegetation or rain-fed farming.",
+        explanationAm: "«Arid» (ደረቅ/በረሃማ) በጣም አነስተኛ ዝናብ ስለሚያገኝ ያለ መስኖ እርሻ ለማካሄድ የማይቻልበትን ደረቅ የአየር ንብረት ይገልጻል።"
+      },
+      {
+        id: 37,
+        question: "Regions classified as ________ receive slightly more rain than true deserts, supporting hardy grasses and shrubs.",
+        options: ["semi-arid", "foggy", "tropical", "pouring"],
+        correctIndex: 0,
+        explanationEn: "Semi-arid regions receive low rainfall—more than hyper-arid deserts, allowing drought-tolerant grasses and scrub to survive.",
+        explanationAm: "«Semi-arid» (ከፊል ደረቅ) ከፍጹም በረሃ በትንሹ የተሻለ ዝናብ የሚያገኝና ድርቅን የሚቋቋሙ ሳሮችና ቁጥቋጦዎች የሚበቅሉበት አካባቢ ነው።"
+      },
+      {
+        id: 38,
+        question: "Workers avoided outdoor labor during the ________ midday heat when pavement temperatures blistered.",
+        options: ["overcast", "scorching", "drizzling", "misty"],
+        correctIndex: 1,
+        explanationEn: "Scorching describes extreme, burning heat capable of drying or blistering surfaces.",
+        explanationAm: "«Scorching» (የሚለበልብ/እጅግ በጣም ሞቃት) መሬቱን የሚያግል እና ከቤት ውጭ ለመስራት የሚያስቸግር ኃይለኛ ሙቀትን ይገልጻል።"
+      },
+      {
+        id: 39,
+        question: "After weeks without a drop of rain, the ________ earth cracked open into deep fissures.",
+        options: ["humid", "misty", "parched", "foggy"],
+        correctIndex: 2,
+        explanationEn: "Parched means dried out by prolonged heat and lack of water until cracked or thirsty.",
+        explanationAm: "«Parched» (የተሰነጣጠቀ/በድርቅ የደረቀ) ለሳምንታት ዝናብ ባለመዝነቡ ምክንያት እርጥበቱን አጥቶ የተሰነጣጠቀ መሬትን ያሳያል።"
+      },
+      {
+        id: 40,
+        question: "Without water, the potted ferns became completely ________, their leaves turning brittle and brown.",
+        options: ["desiccated", "humid", "sufficient", "overcast"],
+        correctIndex: 0,
+        explanationEn: "Desiccated means thoroughly dried out, with all moisture removed so tissues become brittle.",
+        explanationAm: "«Desiccated» (ሙሉ በሙሉ የደረቀ) ውሃ በማጣቱ ምክንያት እርጥበቱ ሙሉ ለሙሉ ተሟጦ ቅጠሉ የተሰባበረ ተክልን ይገልጻል።"
+      },
+      {
+        id: 41,
+        question: "A multi-year ________ devastated livestock herds and forced rural families to migrate in search of water.",
+        options: ["drizzle", "humidity", "drought", "quilt"],
+        correctIndex: 2,
+        explanationEn: "A drought is an extended period of abnormally low rainfall leading to severe water shortages.",
+        explanationAm: "«Drought» (ድርቅ) ለረጅም ጊዜ ዝናብ በመጥፋቱ ምክንያት ከፍተኛ የውሃና የግጦሽ እጥረት የሚያስከትል የተፈጥሮ አደጋ ነው።"
+      },
+      {
+        id: 42,
+        question: "Vast sand dunes and rocky plateaus characterize the Sahara, the world's largest hot ________.",
+        options: ["desert", "rain belt", "highland", "lowland"],
+        correctIndex: 0,
+        explanationEn: "A desert is a barren, extremely dry landscape with minimal precipitation and sparse vegetation.",
+        explanationAm: "«Desert» (በረሃ) በአሸዋ ክምርና በድንጋያማ አምባዎች የተሞላ፣ እጅግ አነስተኛ ዝናብ የሚያገኝ ደረቅ አካባቢ ነው።"
+      },
+      {
+        id: 43,
+        question: "The Eurasian ________ are expansive, treeless grasslands known for cold winters and dry summers.",
+        options: ["lowlands", "tropics", "steppes", "rain belts"],
+        correctIndex: 2,
+        explanationEn: "Steppes are vast, flat, treeless semi-arid grasslands found in Eurasia and other continental interiors.",
+        explanationAm: "«Steppes» (ሰፊ ዛፍ አልባ የሳር ምድር) ቀዝቃዛ ክረምትና ደረቅ በጋ ያለው ሰፊ ሜዳማ የሳር ምድር ነው።"
+      },
+      {
+        id: 44,
+        question: "Under intense desert sunlight, ________ pulls water from open reservoirs far faster than rain can replenish them.",
+        options: ["evaporation", "irrigation", "precipitation", "humidity"],
+        correctIndex: 0,
+        explanationEn: "Evaporation is the process by which liquid water absorbs heat and turns into water vapor, rising into the atmosphere.",
+        explanationAm: "«Evaporation» (ትነት) በፀሐይ ሙቀት አማካኝነት ፈሳሽ ውሃ ወደ እንፋሎት ተቀይሮ ወደ አየር የሚወጣበት ሂደት ነው።"
+      },
+      {
+        id: 45,
+        question: "Which word is closest in meaning to 'completely dried out and devoid of moisture'?",
+        options: ["misty", "desiccated", "overcast", "humid"],
+        correctIndex: 1,
+        explanationEn: "Desiccated specifically means completely deprived of moisture and dried out.",
+        explanationAm: "«Desiccated» የሚለው ቃል ትርጉም «ሙሉ በሙሉ እርጥበቱ የደረቀ» ከሚለው ሐረግ ጋር ቀጥተኛ ተመሳሳይነት አለው።"
+      },
+      {
+        id: 46,
+        question: "Drivers slowed to a crawl on the mountain pass because dense, ________ conditions cut visibility to ten meters.",
+        options: ["foggy", "gusty", "arid", "scorching"],
+        correctIndex: 0,
+        explanationEn: "Foggy describes conditions filled with thick, low-lying cloud droplets near the ground that severely reduce visibility.",
+        explanationAm: "«Foggy» (ጭጋጋማ) መሬት ላይ በወረደ ጥቅጥቅ ያለ ጭጋግ ምክንያት የፊት ለፊት እይታን የሚጋርድ የአየር ሁኔታ ነው።"
+      },
+      {
+        id: 47,
+        question: "Strong, ________ winds rattled the shutters and blew patio furniture across the yard.",
+        options: ["gusty", "overcast", "humid", "misty"],
+        correctIndex: 0,
+        explanationEn: "Gusty describes wind that blows in sudden, brief, strong bursts rather than at a steady speed.",
+        explanationAm: "«Gusty» (ኃይለኛና ተለዋዋጭ ንፋስ) በድንገት እየተነሳ በኃይል የሚነፍስ ንፋስን ይገልጻል።"
+      },
+      {
+        id: 48,
+        question: "Moments after the flash of light, a loud clap of ________ shook the windows.",
+        options: ["mist", "drizzle", "humidity", "thunder"],
+        correctIndex: 3,
+        explanationEn: "Thunder is the loud rumbling or cracking acoustic shockwave produced by rapidly expanding air heated by lightning.",
+        explanationAm: "«Thunder» (ነጎድጓድ) መብረቅ ከታየ ከጥቂት ሰከንዶች በኋላ የሚሰማ ከፍተኛ የድምፅ ፍንዳታ ነው።"
+      },
+      {
+        id: 49,
+        question: "Heavy traffic and stagnant air created a ________ haze over the industrial city.",
+        options: ["parched", "smoggy", "gusty", "arid"],
+        correctIndex: 1,
+        explanationEn: "Smoggy describes air polluted with a mixture of smoke, exhaust fumes, and fog.",
+        explanationAm: "«Smoggy» (በጭስና ጭጋግ የተበከለ አየር) በመኪና ጭስና በፋብሪካ ብክለት የተሞላ ጭጋጋማ አየርን ያመለክታል።"
+      },
+      {
+        id: 50,
+        question: "It was only ________ lightly, so pedestrians barely needed to open their umbrellas.",
+        options: ["scorching", "crackling", "pouring", "drizzling"],
+        correctIndex: 3,
+        explanationEn: "Drizzling refers to very light rain falling in fine, mist-like drops.",
+        explanationAm: "«Drizzling» (ካፊያ ዝናብ) እግረኞች ጃንጥላ እንኳን እንዳይዘረጉ የሚያደርግ ቀላልና ደቃቅ ዝናብ ነው።"
+      },
+      {
+        id: 51,
+        question: "Within minutes, the gentle sprinkle turned into a ________ downpour that flooded the streets.",
+        options: ["arid", "pouring", "drizzling", "parched"],
+        correctIndex: 1,
+        explanationEn: "Pouring describes rain falling heavily and continuously in large amounts.",
+        explanationAm: "«Pouring» (ዶፍ ዝናብ) መንገዶችን እስከማጥለቅለቅ ድረስ በከፍተኛ ኃይል የሚዘንብ ከባድ ዝናብን ይገልጻል።"
+      },
+      {
+        id: 52,
+        question: "Jagged bolts of ________ lit up the dark storm clouds across the horizon.",
+        options: ["lightning", "hailstones", "evaporation", "humidity"],
+        correctIndex: 0,
+        explanationEn: "Lightning is a bright electrostatic discharge occurring within clouds or between clouds and the ground during a thunderstorm.",
+        explanationAm: "«Lightning» (መብረቅ) በአውሎ ንፋስና በደመና መካከል የሚፈጠር ደማቅ የኤሌክትሪክ ብልጭታ ነው።"
+      },
+      {
+        id: 53,
+        question: "Golf-ball-sized ________ dented car roofs and shredded tender corn leaves during the severe storm.",
+        options: ["steppes", "hailstones", "bushfires", "quilts"],
+        correctIndex: 1,
+        explanationEn: "Hailstones are hard pellets or lumps of ice formed inside severe thunderstorm updrafts that fall to the ground.",
+        explanationAm: "«Hailstones» (በረዶ/የበረዶ ጠጠሮች) በከባድ አውሎ ንፋስ ወቅት ከሰማይ የሚወርዱና ሰብሎችንና መኪኖችን የሚጎዱ የበረዶ ኳሶች ናቸው።"
+      },
+      {
+        id: 54,
+        question: "Early in the morning, a cool, ________ veil hung over the lake before burning off in the sun.",
+        options: ["misty", "desiccated", "scorching", "arid"],
+        correctIndex: 0,
+        explanationEn: "Misty describes a thin, light layer of fine water droplets suspended near the ground or water, lighter than dense fog.",
+        explanationAm: "«Misty» (ቀላል ጭጋግ/ጉም) ጠዋት ላይ በሐይቅ ወይም በመሬት ላይ የሚታይና ፀሐይ ሲወጣ የሚበተን ቀላል ጉም ነው።"
+      },
+      {
+        id: 55,
+        question: "Which weather pair represents the strongest contrast between light rain and torrential rain?",
+        options: ["thunder and lightning", "foggy and misty", "humid and smoggy", "drizzling and pouring"],
+        correctIndex: 3,
+        explanationEn: "Drizzling (very light rain) and pouring (heavy torrential rain) represent opposite extremes of rainfall intensity.",
+        explanationAm: "«Drizzling and pouring» (ካፊያ ዝናብ እና ዶፍ ዝናብ) በጣም ቀላል ዝናብን እና እጅግ ከባድ ዝናብን የሚያነጻጽሩ ተቃራኒ ቃላት ናቸው።"
+      },
+      {
+        id: 56,
+        question: "The bitter winter wind blew ________ against the hikers' faces as they neared the summit.",
+        options: ["significantly", "mistily", "sufficiently", "harshly"],
+        correctIndex: 3,
+        explanationEn: "Harshly is an adverb meaning severely, cruelly, or unpleasantly.",
+        explanationAm: "«Harshly» (በኃይል/በጭካኔ) ቀዝቃዛው የክረምት ንፋስ በተጓዦቹ ፊት ላይ በከባድ ሁኔታ መምታቱን የሚገልጽ ቃል ነው።"
+      },
+      {
+        id: 57,
+        question: "While sleet tapped against the glass, the children ________ together on the sofa with hot cocoa.",
+        options: ["cultivated", "hibernated", "snuggled", "exceeded"],
+        correctIndex: 2,
+        explanationEn: "Snuggled means settled or curled up closely together for warmth, comfort, and affection.",
+        explanationAm: "«Snuggled» (ተጠጋግቶ መተኛት/መሞቅ) ልጆቹ ከቅዝቃዜ ለመዳንና ሙቀት ለማግኘት ሶፋ ላይ ተጠጋግተው መቀመጣቸውን ያሳያል።"
+      },
+      {
+        id: 58,
+        question: "She pulled the thick patchwork ________ up to her chin to ward off the midnight chill.",
+        options: ["forecast", "drizzle", "quilt", "steppe"],
+        correctIndex: 2,
+        explanationEn: "A quilt is a warm, padded bed cover stitched together from layers of fabric.",
+        explanationAm: "«Quilt» (ወፍራም ብርድ ልብስ) ከሌሊት ቅዝቃዜ ለመከላከል የሚለበስ በስፌት የተዘጋጀ ወፍራም መደረቢያ ነው።"
+      },
+      {
+        id: 59,
+        question: "Dry pine logs began to ________ and pop warmly inside the stone fireplace.",
+        options: ["crackle", "drizzle", "hibernate", "consume"],
+        correctIndex: 0,
+        explanationEn: "To crackle means to make a rapid series of sharp, snapping sounds, such as dry wood burning in a fire.",
+        explanationAm: "«Crackle» (መንጣጣት) ደረቅ እንጨት በምድጃ ውስጥ ሲነድ የሚያሰማውን የመንጣጣት ድምፅ ይገልጻል።"
+      },
+      {
+        id: 60,
+        question: "Walking into the icy gale, the commuter ________ his coat collar tightly around his neck.",
+        options: ["exported", "clutched", "evaporated", "sowed"],
+        correctIndex: 1,
+        explanationEn: "Clutched means grasped or held onto something tightly, often against wind or cold.",
+        explanationAm: "«Clutched» (አጥብቆ መያዝ/መጨበጥ) ቀዝቃዛ ንፋስ እንዳይገባ የኮቱን አንገትጌ አጥብቆ መያዙን ያሳያል።"
+      },
+      {
+        id: 61,
+        question: "Bears and ground squirrels ________ through the coldest months to conserve energy when food is scarce.",
+        options: ["hibernate", "exceed", "crackle", "cultivate"],
+        correctIndex: 0,
+        explanationEn: "To hibernate is to spend the winter in a dormant, sleep-like state with slowed metabolism to survive cold and food scarcity.",
+        explanationAm: "«Hibernate» (የክረምት እንቅልፍ መተኛት) እንስሳት በቀዝቃዛው ወራት ምግብ ሲጠፋ ኃይላቸውን ለመቆጠብ ረጅም እንቅልፍ የሚተኙበት የተፈጥሮ ሂደት ነው።"
+      },
+      {
+        id: 62,
+        question: "Being stuck outdoors in freezing rain without a jacket left the travelers feeling utterly ________.",
+        options: ["miserable", "arid", "relishing", "sufficient"],
+        correctIndex: 0,
+        explanationEn: "Miserable describes feeling wretchedly unhappy, uncomfortable, or distressed due to harsh conditions.",
+        explanationAm: "«Miserable» (እጅግ የተጎሳቆለ/ያዘነ) ያለ ጃኬት በቀዝቃዛ ዝናብ ውስጥ በመቆየታቸው የተሰማቸውን ከፍተኛ ምቾት ማጣትና ስቃይ ይገልጻል።"
+      },
+      {
+        id: 63,
+        question: "When the cool evening breeze finally broke the week-long heatwave, everyone sighed in ________.",
+        options: ["aridity", "reliance", "relief", "dependence"],
+        correctIndex: 2,
+        explanationEn: "Relief is the comforting feeling of reassurance and relaxation following the end of stress, discomfort, or extreme heat.",
+        explanationAm: "«Relief» (እፎይታ) ለሳምንት የቆየው ከባድ ሙቀት በቀዝቃዛ ንፋስ ሲበርድ ሰዎች የተሰማቸውን የመረጋጋትና የደስታ ስሜት ያሳያል።"
+      },
+      {
+        id: 64,
+        question: "After months of gray winter skies, residents sat in the park, ________ the warm spring sunshine.",
+        options: ["desiccating", "clutched", "relishing", "hibernating"],
+        correctIndex: 2,
+        explanationEn: "Relishing means greatly enjoying, savoring, or taking deep pleasure in an experience.",
+        explanationAm: "«Relishing» (መደሰት/ማጣጣም) ከረጅም የክረምት ቅዝቃዜ በኋላ የወጣውን ሞቃታማ የጸደይ ፀሐይ በደስታ ማጣጣምን ያመለክታል።"
+      },
+      {
+        id: 65,
+        question: "Because the storm blew ________ through the night, trees snapped and power lines went down.",
+        options: ["mistily", "reliantly", "sufficiently", "harshly"],
+        correctIndex: 3,
+        explanationEn: "Harshly describes severe, violent force capable of snapping trees and damaging power lines.",
+        explanationAm: "«Harshly» (በኃይል/በብርቱ) አውሎ ንፋሱ ሌሊቱን ሙሉ ዛፎችን እስከመስበርና የኤሌክትሪክ መስመሮችን እስከመበጣጠስ በደረሰ ከፍተኛ ኃይል መንፈሱን ይገልጻል።"
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const LETTERS = ["A", "B", "C", "D"];
+    let state = {
+      studentName: "",
+      studentId: "",
+      currentIndex: 0,
+      answers: {}, // { [questionIndex]: selectedOptionIndex }
+      autoNarrate: true,
+      submitted: false
+    };
+
+    const STORAGE_KEY = "climate_vocab_quiz_results_v1";
+
+    // =========================================================================
+    // BRITISH FEMALE VOICE NARRATOR (Web Speech API)
+    // =========================================================================
+    let selectedUKVoice = null;
+
+    function loadBritishFemaleVoice() {
+      if (!("speechSynthesis" in window)) {
+        const infoEl = document.getElementById("selectedVoiceInfo");
+        if (infoEl) infoEl.textContent = "Speech synthesis not supported in this browser.";
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Priority ranking for British English Female voices across Chrome, Edge, Safari, macOS, Windows
+      const preferredNames = [
+        "Google UK English Female",
+        "Microsoft Libby Online (Natural) - English (United Kingdom)",
+        "Microsoft Sonia Online (Natural) - English (United Kingdom)",
+        "Microsoft Hazel - English (United Kingdom)",
+        "Microsoft Susan - English (United Kingdom)",
+        "Serena",
+        "Kate",
+        "Stephanie",
+        "Fiona",
+        "Martha"
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match) {
+          selectedUKVoice = match;
+          break;
+        }
+      }
+
+      // Fallback 1: Any en-GB voice with 'female' or female-sounding name
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v =>
+          (v.lang === "en-GB" || v.lang === "en_GB") &&
+          /female|woman|hazel|susan|libby|sonia|serena|kate|fiona|martha|victoria|emma/i.test(v.name)
+        );
+      }
+
+      // Fallback 2: Any en-GB voice (excluding obvious male names)
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v =>
+          (v.lang === "en-GB" || v.lang === "en_GB") &&
+          !/male|daniel|george|ryan|oliver|arthur|thomas/i.test(v.name)
+        );
+      }
+
+      // Fallback 3: Any English female voice
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v =>
+          v.lang.startsWith("en") && /female|samantha|victoria|zira|aria|jenny/i.test(v.name)
+        );
+      }
+
+      const infoEl = document.getElementById("selectedVoiceInfo");
+      if (infoEl) {
+        if (selectedUKVoice) {
+          infoEl.textContent = `Active Voice: ${selectedUKVoice.name} (${selectedUKVoice.lang})`;
+        } else {
+          infoEl.textContent = "Using default English voice (UK accent pitch configured).";
+        }
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      // Replace blank underscores with natural spoken cue
+      const cleanText = text.replace(/_{2,}/g, " blank ");
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (selectedUKVoice) {
+        utterance.voice = selectedUKVoice;
+      }
+      utterance.lang = "en-GB";
+      utterance.rate = 0.96;
+      utterance.pitch = 1.08;
+
+      const speakIcon = document.getElementById("speakBtnIcon");
+      if (speakIcon) speakIcon.classList.add("speaking-active");
+
+      utterance.onend = () => {
+        if (speakIcon) speakIcon.classList.remove("speaking-active");
+      };
+      utterance.onerror = () => {
+        if (speakIcon) speakIcon.classList.remove("speaking-active");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function testNarratorVoice() {
+      speakText("Hello! I am your British English narrator. Let's begin the Climate, Weather, and Agriculture vocabulary assessment.");
+    }
+
+    function toggleAutoNarrate() {
+      state.autoNarrate = !state.autoNarrate;
+      const btn = document.getElementById("narratorToggleBtn");
+      const icon = document.getElementById("narratorIcon");
+      const txt = document.getElementById("narratorStatusText");
+      if (state.autoNarrate) {
+        icon.textContent = "🔊";
+        txt.textContent = "UK Narrator: ON";
+        btn.classList.replace("bg-slate-100", "bg-sky-50");
+        btn.classList.replace("text-slate-600", "text-sky-800");
+        if (!document.getElementById("quizScreen").classList.contains("hidden")) {
+          narrateCurrentQuestion();
+        }
+      } else {
+        window.speechSynthesis.cancel();
+        icon.textContent = "🔇";
+        txt.textContent = "UK Narrator: OFF";
+        btn.classList.replace("bg-sky-50", "bg-slate-100");
+        btn.classList.replace("text-sky-800", "text-slate-600");
+      }
+    }
+
+    function narrateCurrentQuestion() {
+      const q = QUIZ_DATA[state.currentIndex];
+      const optsSpeech = q.options.map((opt, idx) => `Option ${LETTERS[idx]}: ${opt}.`).join(" ");
+      speakText(`Question ${q.id}. ${q.question} ${optsSpeech}`);
+    }
+
+    function narrateExplanation() {
+      const q = QUIZ_DATA[state.currentIndex];
+      const correctWord = q.options[q.correctIndex];
+      speakText(`The correct answer is ${LETTERS[q.correctIndex]}, ${correctWord}. ${q.explanationEn}`);
+    }
+
+    // =========================================================================
+    // QUIZ FLOW & IRREVERSIBLE INSTANT FEEDBACK
+    // =========================================================================
+    function handleStartQuiz(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("studentName").value.trim();
+      const idVal = document.getElementById("studentId").value.trim();
+      if (!nameVal || !idVal) return;
+
+      state.studentName = nameVal;
+      state.studentId = idVal;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.submitted = false;
+
+      document.getElementById("displayStudentName").textContent = state.studentName;
+      document.getElementById("displayStudentId").textContent = state.studentId;
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+
+      buildQuestionNavigator();
+      renderQuestion(0);
+    }
+
+    function buildQuestionNavigator() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+      QUIZ_DATA.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `nav-pill-${idx}`;
+        btn.textContent = item.id;
+        btn.className = "nav-pill h-8 rounded-lg text-xs font-bold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200";
+        btn.onclick = () => renderQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNavigatorStyles() {
+      QUIZ_DATA.forEach((item, idx) => {
+        const pill = document.getElementById(`nav-pill-${idx}`);
+        if (!pill) return;
+        const userAns = state.answers[idx];
+        let base = "nav-pill h-8 rounded-lg text-xs font-bold border ";
+        if (userAns === undefined) {
+          base += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 ";
+        } else if (userAns === item.correctIndex) {
+          base += "bg-emerald-500 text-white border-emerald-600 ";
+        } else {
+          base += "bg-rose-500 text-white border-rose-600 ";
+        }
+        if (idx === state.currentIndex) {
+          base += "ring-2 ring-sky-500 ring-offset-1 scale-105 ";
+        }
+        pill.className = base;
+      });
+    }
+
+    function updateStatsBar() {
+      const answeredKeys = Object.keys(state.answers);
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+      answeredKeys.forEach(k => {
+        const idx = Number(k);
+        if (state.answers[idx] === QUIZ_DATA[idx].correctIndex) correctCount++;
+      });
+
+      document.getElementById("liveAnsweredCount").textContent = answeredCount;
+      document.getElementById("liveCorrectCount").textContent = correctCount;
+
+      const pct = Math.max(1.5, Math.round((answeredCount / QUIZ_DATA.length) * 100));
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderQuestion(index) {
+      state.currentIndex = index;
+      const q = QUIZ_DATA[index];
+      const userSelected = state.answers[index];
+      const isAnswered = userSelected !== undefined;
+
+      document.getElementById("questionBadge").textContent = `Question ${q.id} of ${QUIZ_DATA.length}`;
+      document.getElementById("questionText").textContent = `${q.id}. ${q.question}`;
+
+      const statusTag = document.getElementById("questionStatusTag");
+      if (!isAnswered) {
+        statusTag.textContent = "Unanswered";
+        statusTag.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+      } else if (userSelected === q.correctIndex) {
+        statusTag.textContent = "✓ Answered Correctly (Locked)";
+        statusTag.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+      } else {
+        statusTag.textContent = "✕ Incorrect Answer (Locked)";
+        statusTag.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+      }
+
+      // Render Option Buttons (Irreversible once answered)
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered; // Irreversible lock once chosen!
+
+        let styleClasses = "option-btn w-full text-left p-4 rounded-xl border-2 flex items-center justify-between gap-3 font-semibold text-sm sm:text-base ";
+        let badgeClasses = "w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ";
+        let statusIcon = "";
+
+        if (!isAnswered) {
+          styleClasses += "bg-white border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 text-slate-800 cursor-pointer";
+          badgeClasses += "bg-slate-100 text-slate-700";
+        } else {
+          // Instant feedback styling
+          if (optIdx === q.correctIndex) {
+            styleClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+            badgeClasses += "bg-emerald-600 text-white";
+            statusIcon = `<span class="text-emerald-700 font-extrabold text-xs sm:text-sm shrink-0">✓ Correct</span>`;
+          } else if (optIdx === userSelected) {
+            styleClasses += "bg-rose-50 border-rose-500 text-rose-950";
+            badgeClasses += "bg-rose-600 text-white";
+            statusIcon = `<span class="text-rose-700 font-extrabold text-xs sm:text-sm shrink-0">✕ Your Choice</span>`;
+          } else {
+            styleClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+            badgeClasses += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = styleClasses;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="${badgeClasses}">${LETTERS[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+          ${statusIcon}
+        `;
+
+        if (!isAnswered) {
+          btn.onclick = () => selectOption(optIdx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render Bilingual Explanation if answered
+      const feedbackBox = document.getElementById("feedbackBox");
+      if (isAnswered) {
+        const isCorrect = userSelected === q.correctIndex;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50/90", "border-emerald-300", "bg-rose-50/90", "border-rose-300");
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50/90", "border-emerald-300");
+          document.getElementById("feedbackHeadline").innerHTML = `<span class="text-emerald-700">🎉 Excellent! Correct Answer (${LETTERS[q.correctIndex]}: ${q.options[q.correctIndex]})</span>`;
+        } else {
+          feedbackBox.classList.add("bg-rose-50/90", "border-rose-300");
+          document.getElementById("feedbackHeadline").innerHTML = `<span class="text-rose-700">⚠️ Incorrect. You chose ${LETTERS[userSelected]} (${q.options[userSelected]}). The correct answer is ${LETTERS[q.correctIndex]} (${q.options[q.correctIndex]}).</span>`;
+        }
+        document.getElementById("explanationEn").textContent = q.explanationEn;
+        document.getElementById("explanationAm").textContent = q.explanationAm;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Update Prev / Next button states
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index === QUIZ_DATA.length - 1;
+
+      updateNavigatorStyles();
+      updateStatsBar();
+
+      if (state.autoNarrate) {
+        narrateCurrentQuestion();
+      }
+    }
+
+    function selectOption(optIdx) {
+      const idx = state.currentIndex;
+      // Enforce irreversibility: if already answered, do nothing
+      if (state.answers[idx] !== undefined) return;
+
+      state.answers[idx] = optIdx;
+      renderQuestion(idx);
+
+      // Speak instant feedback if narrator is ON
+      if (state.autoNarrate) {
+        const q = QUIZ_DATA[idx];
+        const isCorrect = optIdx === q.correctIndex;
+        const correctOpt = q.options[q.correctIndex];
+        const prefix = isCorrect
+          ? `Correct! ${correctOpt}.`
+          : `Incorrect. The correct answer is ${LETTERS[q.correctIndex]}, ${correctOpt}.`;
+        speakText(`${prefix} ${q.explanationEn}`);
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        renderQuestion(state.currentIndex - 1);
+      }
+    }
+
+    function goNext() {
+      if (state.currentIndex < QUIZ_DATA.length - 1) {
+        renderQuestion(state.currentIndex + 1);
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const total = QUIZ_DATA.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const candidate = (state.currentIndex + offset) % total;
+        if (state.answers[candidate] === undefined) {
+          renderQuestion(candidate);
+          return;
+        }
+      }
+      showToast("All 65 questions have been answered! You can now submit.");
+    }
+
+    // =========================================================================
+    // GRADING, SUBMISSION, EMAIL & TEACHER DASHBOARD
+    // =========================================================================
+    function calculateGradeInfo() {
+      let correct = 0;
+      QUIZ_DATA.forEach((q, idx) => {
+        if (state.answers[idx] === q.correctIndex) correct++;
+      });
+      const total = QUIZ_DATA.length;
+      const percentage = Math.round((correct / total) * 100);
+      let letter = "F";
+      if (percentage >= 90) letter = "A";
+      else if (percentage >= 80) letter = "B";
+      else if (percentage >= 70) letter = "C";
+      else if (percentage >= 60) letter = "D";
+
+      return {
+        correct,
+        total,
+        missed: total - correct,
+        percentage,
+        letter
+      };
+    }
+
+    function submitAssessment() {
+      const answeredCount = Object.keys(state.answers).length;
+      if (answeredCount < QUIZ_DATA.length) {
+        const unanswered = QUIZ_DATA.length - answeredCount;
+        const proceed = confirm(
+          `You still have ${unanswered} unanswered question(s). Unanswered items will be graded as incorrect.\n\nDo you want to submit your assessment now?`
+        );
+        if (!proceed) return;
+      }
+
+      window.speechSynthesis.cancel();
+      state.submitted = true;
+
+      const grade = calculateGradeInfo();
+      const nowStr = new Date().toLocaleString();
+
+      // Save to Teacher Dashboard localStorage
+      const record = {
+        id: Date.now(),
+        studentName: state.studentName,
+        studentId: state.studentId,
+        score: grade.correct,
+        total: grade.total,
+        percentage: grade.percentage,
+        letter: grade.letter,
+        timestamp: nowStr
+      };
+      saveStudentRecord(record);
+
+      // Populate Results Screen
+      document.getElementById("resStudentName").textContent = state.studentName;
+      document.getElementById("resStudentId").textContent = state.studentId;
+      document.getElementById("resTimestamp").textContent = nowStr;
+      document.getElementById("resScoreFraction").textContent = `${grade.correct} / ${grade.total}`;
+      document.getElementById("resPercentage").textContent = `${grade.percentage}%`;
+      document.getElementById("resLetterGrade").textContent = grade.letter;
+      document.getElementById("resMissedCount").textContent = grade.missed;
+
+      renderDetailedReview();
+
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (state.autoNarrate) {
+        speakText(`Assessment submitted. ${state.studentName}, you scored ${grade.correct} out of ${grade.total}, which is ${grade.percentage} percent, grade ${grade.letter}.`);
+      }
+    }
+
+    function renderDetailedReview() {
+      const list = document.getElementById("detailedReviewList");
+      list.innerHTML = "";
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.correctIndex;
+        const userText = userAns !== undefined
+          ? `${LETTERS[userAns]}. ${q.options[userAns]}`
+          : "Not Answered (Skipped)";
+        const correctText = `${LETTERS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-xl border ${isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-rose-50/50 border-rose-200"}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.id}. ${q.question}</p>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0 ${isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${isCorrect ? "✓ Correct" : "✕ Incorrect"}
+            </span>
+          </div>
+          <div class="mt-2 text-xs sm:text-sm space-y-1">
+            <p><span class="font-semibold text-slate-600">Your Answer:</span> <span class="${isCorrect ? "text-emerald-800 font-bold" : "text-rose-700 font-bold"}">${userText}</span></p>
+            ${!isCorrect ? `<p><span class="font-semibold text-slate-600">Correct Answer:</span> <span class="text-emerald-800 font-bold">${correctText}</span></p>` : ""}
+            <p class="text-slate-700 pt-1"><strong>EN:</strong> ${q.explanationEn}</p>
+            <p class="text-slate-800 amharic"><strong>አማርኛ:</strong> ${q.explanationAm}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function buildEmailBodyText() {
+      const grade = calculateGradeInfo();
+      const nowStr = new Date().toLocaleString();
+      const missedItems = QUIZ_DATA.filter((q, idx) => state.answers[idx] !== q.correctIndex)
+        .map(q => {
+          const u = state.answers[q.id - 1];
+          const uStr = u !== undefined ? `${LETTERS[u]} (${q.options[u]})` : "Skipped";
+          return `Q${q.id}: Chosen = ${uStr} | Correct = ${LETTERS[q.correctIndex]} (${q.options[q.correctIndex]})`;
+        });
+
+      return [
+        "COMPREHENSIVE VOCABULARY ASSESSMENT — OFFICIAL SCORE REPORT",
+        "Topic: Climate, Weather, Agriculture, and Environmental Conditions",
+        "------------------------------------------------------------------",
+        `Student Full Name : ${state.studentName}`,
+        `Student ID Number : ${state.studentId}`,
+        `Submission Date   : ${nowStr}`,
+        `Final Score       : ${grade.correct} / ${grade.total} (${grade.percentage}%)`,
+        `Letter Grade      : ${grade.letter}`,
+        "------------------------------------------------------------------",
+        missedItems.length > 0
+          ? `Items Missed / Skipped (${missedItems.length}):\n` + missedItems.join("\n")
+          : "Perfect Score! All 65 items answered correctly."
+      ].join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const grade = calculateGradeInfo();
+      const recipient = "mesayferedegn2@gmail.com";
+      const subject = encodeURIComponent(
+        `Vocabulary Quiz Result: ${state.studentName} (ID: ${state.studentId}) - ${grade.correct}/${grade.total} (${grade.percentage}%)`
+      );
+      const body = encodeURIComponent(buildEmailBodyText());
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      showToast("Opening email client addressed to mesayferedegn2@gmail.com...");
+    }
+
+    function copyReportToClipboard() {
+      const text = buildEmailBodyText();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Official score report copied to clipboard!");
+      });
+    }
+
+    function resetForNewStudent() {
+      window.speechSynthesis.cancel();
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentId").value = "";
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // TEACHER DASHBOARD PERSISTENCE & ANALYTICS
+    // =========================================================================
+    function getSavedRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveStudentRecord(record) {
+      const records = getSavedRecords();
+      records.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      refreshTeacherBadge();
+    }
+
+    function refreshTeacherBadge() {
+      const records = getSavedRecords();
+      document.getElementById("teacherCountBadge").textContent = records.length;
+    }
+
+    function openTeacherDashboard() {
+      const records = getSavedRecords();
+      document.getElementById("dashTotalStudents").textContent = records.length;
+
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((acc, r) => acc + r.percentage, 0) / records.length);
+        const top = records.reduce((best, r) => (r.score > best.score ? r : best), records[0]);
+        document.getElementById("dashAvgScore").textContent = `${avg}%`;
+        document.getElementById("dashTopScore").textContent = `${top.score}/${top.total} (${top.studentName})`;
+      } else {
+        document.getElementById("dashAvgScore").textContent = "0%";
+        document.getElementById("dashTopScore").textContent = "-";
+      }
+
+      const tbody = document.getElementById("teacherTableBody");
+      tbody.innerHTML = "";
+
+      if (records.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-slate-500">
+              No student submissions recorded yet. Complete and submit the quiz to view results here.
+            </td>
+          </tr>
+        `;
+      } else {
+        records.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-bold text-slate-900">${r.studentName}</td>
+            <td class="py-3 px-4 text-slate-700 font-mono text-xs">${r.studentId}</td>
+            <td class="py-3 px-4 font-bold text-sky-800">${r.score} / ${r.total}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${r.percentage >= 70 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                ${r.percentage}% (${r.letter})
+              </span>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500">${r.timestamp}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" onclick="emailSingleRecord(${r.id})"
+                class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">
+                ✉️ Email
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function emailSingleRecord(recordId) {
+      const r = getSavedRecords().find(item => item.id === recordId);
+      if (!r) return;
+      const recipient = "mesayferedegn2@gmail.com";
+      const subject = encodeURIComponent(`Student Quiz Score: ${r.studentName} (${r.studentId}) - ${r.score}/${r.total}`);
+      const body = encodeURIComponent(
+        `Student Name: ${r.studentName}\nStudent ID: ${r.studentId}\nScore: ${r.score}/${r.total} (${r.percentage}% - Grade ${r.letter})\nSubmitted: ${r.timestamp}`
+      );
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    }
+
+    function exportResultsCSV() {
+      const records = getSavedRecords();
+      if (!records.length) {
+        showToast("No records available to export.");
+        return;
+      }
+      const headers = ["Student Name", "Student ID", "Score", "Total", "Percentage", "Grade", "Timestamp"];
+      const rows = records.map(r => [
+        `"${r.studentName.replace(/"/g, '""')}"`,
+        `"${r.studentId.replace(/"/g, '""')}"`,
+        r.score,
+        r.total,
+        `${r.percentage}%`,
+        r.letter,
+        `"${r.timestamp}"`
+      ]);
+      const csv = [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Climate_Agriculture_Quiz_Results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearTeacherRecords() {
+      if (!confirm("Are you sure you want to delete all saved student records from this browser?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      refreshTeacherBadge();
+      openTeacherDashboard();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    // Initialize badge on page load
+    refreshTeacherBadge();
+  </script>
+</body>
+</html>
